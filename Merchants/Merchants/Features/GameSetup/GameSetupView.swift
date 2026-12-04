@@ -55,6 +55,7 @@ struct GameSetupView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var players = Self.openingPlayers
+    @State private var navigationPath = NavigationPath()
 
     private var humanCount: Int {
         players.filter { $0.kind == .human }.count

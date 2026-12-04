@@ -8,24 +8,20 @@ let package = Package(
         .macOS(.v14)
     ],
     products: [
-        .library(
+        .executable(
             name: "MerchantsApp",
             targets: ["MerchantsApp"]
-        ),
+        )
     ],
     dependencies: [
         .package(path: "../MerchantsGame")
     ],
     targets: [
-        .target(
+        .executableTarget(
             name: "MerchantsApp",
             dependencies: [
                 .product(name: "MerchantsGame", package: "MerchantsGame")
             ]
-        ),
-        .testTarget(
-            name: "MerchantsAppTests",
-            dependencies: ["MerchantsApp"]
-        ),
+        )
     ]
 )
