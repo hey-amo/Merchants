@@ -41,6 +41,10 @@ private enum PlayerKind: CaseIterable, Identifiable, Sendable {
     }
 }
 
+private enum GameSetupRoute: Hashable {
+    case startGame(players: [SetupPlayer])
+}
+
 private struct SetupPlayer: Identifiable {
     let id = UUID()
     var kind: PlayerKind
@@ -70,21 +74,26 @@ struct GameSetupView: View {
     }
 
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 20) {
-                header
-                playerSection
+        NavigationStack {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 20) {
+                    header
+                    playerSection
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
-            .frame(maxWidth: 520)
-            .frame(maxWidth: .infinity)
-        }
-        .background(Color(.systemBackground))
-        .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            continueBar
+            .background(Color(.systemBackground))
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: GameSetupRoute.self) { route in
+                destination(for: route)
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                continueBar
+            }
         }
     }
 
@@ -137,9 +146,7 @@ struct GameSetupView: View {
     private var continueBar: some View {
         VStack(spacing: 0) {
             Divider()
-            Button {
-                print("Game setup complete")
-            } label: {
+            NavigationLink(value: GameSetupRoute.startGame(players: players)) {
                 HStack(spacing: 6) {
                     Text("Continue")
                     Image(systemName: "chevron.right")
@@ -227,6 +234,18 @@ struct GameSetupView: View {
                 kind: index.isMultiple(of: 2) ? .human : .bot,
                 avatarIndex: index
             )
+        }
+    }
+
+    @ViewBuilder
+    private func destination(for route: GameSetupRoute) -> some View {
+        switch route {
+        case .startGame(let selectedPlayers):
+            // For now, start a bot game with the selected player count
+            // The human player(s) can watch and the bots play
+            BotGameView()
+                .navigationTitle("Game")
+                .navigationBarTitleDisplayMode(.inline)
         }
     }
 }
