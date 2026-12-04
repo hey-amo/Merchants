@@ -31,13 +31,16 @@ public struct GameOverScreen: View {
             HStack(spacing: 20) {
                 Button("Play Again") {
                     Task {
-                        await viewModel.startGame(playerCount: 2)
+                        // Get the player count from the previous game's configuration
+                        let playerCount = viewModel.currentState?.configuration.playerIDs.count ?? 2
+                        viewModel.resetGame()
+                        await viewModel.startGame(playerCount: playerCount)
                     }
                 }
                 .buttonStyle(.borderedProminent)
 
                 Button("Menu") {
-                    viewModel.gamePhase = "Setup"
+                    viewModel.resetGame()
                 }
                 .buttonStyle(.bordered)
             }

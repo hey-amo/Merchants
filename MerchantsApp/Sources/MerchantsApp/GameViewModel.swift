@@ -8,6 +8,7 @@ import MerchantsGame
 public class GameViewModel: ObservableObject {
     private var coordinator: Coordinator?
     private var updateTask: Task<Void, Never>?
+    private var lastPlayerCount: Int = 2
 
     @Published public var currentState: GameState?
     @Published public var currentPlayer: PlayerID?
@@ -21,10 +22,21 @@ public class GameViewModel: ObservableObject {
     /// Initializes and starts a new game with the specified number of players.
     public func startGame(playerCount: Int) async {
         do {
+            self.lastPlayerCount = playerCount
             coordinator = try Coordinator(playerCount: playerCount)
             let initialState = await coordinator!.snapshot()
             self.currentState = initialState
-            self.gamePhase = "Draft"
+
+            // Detect phase from initial state using same logic as updates
+            if initialState.ending.status == .finished {
+                self.gamePhase = "GameOver"
+            } else if initialState.turn != nil {
+                self.gamePhase = "Play"
+            } else if initialState.draft.isComplete {
+                self.gamePhase = "Play"
+            } else {
+                self.gamePhase = "Draft"
+            }
 
             // Set the first player
             if let turn = initialState.turn {
@@ -100,6 +112,11 @@ public class GameViewModel: ObservableObject {
                 self.currentState = update.newState
 
                 // Update game phase based on game state
+                // Phase detection priority:
+                // 1. If game finished → "GameOver"
+                // 2. If turn exists → "Play" (main game in progress)
+                // 3. If draft complete → "Play" (transitioning to main game)
+                // 4. Otherwise → "Draft" (cube draft in progress)
                 if update.newState.ending.status == .finished {
                     self.gamePhase = "GameOver"
                     // Fetch standings when game ends
@@ -111,8 +128,13 @@ public class GameViewModel: ObservableObject {
                         }
                     }
                 } else if update.newState.turn != nil {
+                    // Turn flow exists → main game in progress
+                    self.gamePhase = "Play"
+                } else if update.newState.draft.isComplete {
+                    // Draft complete but turn not yet started → transition phase
                     self.gamePhase = "Play"
                 } else {
+                    // Draft in progress (turn is nil, draft not complete)
                     self.gamePhase = "Draft"
                 }
 
@@ -136,5 +158,17 @@ public class GameViewModel: ObservableObject {
     /// Deinitializer to clean up the update subscription.
     deinit {
         updateTask?.cancel()
+    }
+
+    /// Resets the game state and returns to setup screen.
+    public func resetGame() {
+        updateTask?.cancel()
+        coordinator = nil
+        currentState = nil
+        currentPlayer = nil
+        legalActions = []
+        errorMessage = nil
+        gamePhase = "Setup"
+        standings = nil
     }
 }
