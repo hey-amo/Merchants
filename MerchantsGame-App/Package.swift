@@ -4,11 +4,11 @@ import PackageDescription
 let package = Package(
     name: "MerchantsGame-App",
     platforms: [.iOS(.v17), .macOS(.v14)],
-    products: [.executable(name: "MerchantsGame-App", targets: ["App"])],
+    products: [.library(name: "MerchantsGame-App", targets: ["MerchantsGame-App"])],
     dependencies: [.package(path: "../MerchantsGame")],
     targets: [
-        .executableTarget(
-            name: "App",
+        .target(
+            name: "MerchantsGame-App",
             dependencies: [.product(name: "MerchantsGame", package: "MerchantsGame")],
             path: "Sources"
         )

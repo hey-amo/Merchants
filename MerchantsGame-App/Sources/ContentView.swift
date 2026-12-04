@@ -4,6 +4,8 @@ import SwiftUI
 public struct ContentView: View {
     @EnvironmentObject var viewModel: GameViewModel
 
+    public init() {}
+
     public var body: some View {
         Group {
             if viewModel.currentState == nil {
