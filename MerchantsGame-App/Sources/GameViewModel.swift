@@ -45,12 +45,7 @@ public class GameViewModel: ObservableObject {
                 self.currentPlayer = initialState.configuration.playerIDs.first
             }
 
-            // Update legal actions for the current player
-            if let player = currentPlayer {
-                await updateLegalActions(for: player)
-            }
-
-            // Subscribe to game updates
+            // Subscribe to game updates (this will fetch and emit legal actions)
             subscribeToUpdates()
         } catch {
             self.errorMessage = "Failed to start game: \(error)"
@@ -138,12 +133,17 @@ public class GameViewModel: ObservableObject {
                     self.gamePhase = "Draft"
                 }
 
-                // Update current player
+                // Update current player and fetch legal actions
                 if let turn = update.newState.turn {
                     let newPlayer = update.newState.configuration.playerIDs[turn.currentSeat]
                     if newPlayer != self.currentPlayer {
                         self.currentPlayer = newPlayer
                         await self.updateLegalActions(for: newPlayer)
+                    }
+                } else if update.newState.turn == nil && !update.newState.draft.isComplete {
+                    // During draft - fetch legal actions for current drafter
+                    if let player = self.currentPlayer {
+                        await self.updateLegalActions(for: player)
                     }
                 }
 
