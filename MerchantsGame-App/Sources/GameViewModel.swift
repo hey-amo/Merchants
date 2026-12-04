@@ -98,23 +98,27 @@ public class GameViewModel: ObservableObject {
     private func subscribeToUpdates() {
         guard let coordinator = coordinator else { return }
 
-        // Cancel any existing update task
         updateTask?.cancel()
 
         updateTask = Task {
+            // Immediately fetch initial legal actions if in draft phase
+            if self.gamePhase == "Draft", let player = self.currentPlayer {
+                do {
+                    let actions = try await coordinator.legalActions(for: player)
+                    self.legalActions = actions
+                } catch {
+                    self.errorMessage = "Failed to fetch actions: \(error)"
+                }
+            }
+
+            // Then subscribe to ongoing updates
             let stream = await coordinator.updates()
             for await update in stream {
                 self.currentState = update.newState
 
-                // Update game phase based on game state
-                // Phase detection priority:
-                // 1. If game finished → "GameOver"
-                // 2. If turn exists → "Play" (main game in progress)
-                // 3. If draft complete → "Play" (transitioning to main game)
-                // 4. Otherwise → "Draft" (cube draft in progress)
+                // Update game phase
                 if update.newState.ending.status == .finished {
                     self.gamePhase = "GameOver"
-                    // Fetch standings when game ends
                     if let coordinator = self.coordinator {
                         do {
                             self.standings = try await coordinator.standings()
@@ -123,33 +127,24 @@ public class GameViewModel: ObservableObject {
                         }
                     }
                 } else if update.newState.turn != nil {
-                    // Turn flow exists → main game in progress
                     self.gamePhase = "Play"
                 } else if update.newState.draft.isComplete {
-                    // Draft complete but turn not yet started → transition phase
                     self.gamePhase = "Play"
                 } else {
-                    // Draft in progress (turn is nil, draft not complete)
                     self.gamePhase = "Draft"
                 }
 
-                // Update current player and fetch legal actions
+                // Update player and legal actions
                 if let turn = update.newState.turn {
                     let newPlayer = update.newState.configuration.playerIDs[turn.currentSeat]
                     if newPlayer != self.currentPlayer {
                         self.currentPlayer = newPlayer
                         await self.updateLegalActions(for: newPlayer)
                     }
-                } else if update.newState.turn == nil && !update.newState.draft.isComplete {
-                    // During draft - fetch legal actions for current drafter
+                } else if !update.newState.draft.isComplete {
                     if let player = self.currentPlayer {
                         await self.updateLegalActions(for: player)
                     }
-                }
-
-                // Process events (optional - for now just update state)
-                for _ in update.events {
-                    // Events could be used for animations, sounds, etc.
                 }
             }
         }
