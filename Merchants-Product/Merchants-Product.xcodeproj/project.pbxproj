@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4D46632A30C42E0F0095BE92 /* GameOnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4D46632930C42E0F0095BE92 /* GameOnboardingKit */; };
+		4D46632D30C42E240095BE92 /* GameSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4D46632C30C42E240095BE92 /* GameSettingsKit */; };
 		A10000000000000000000001 /* MerchantsGame in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* MerchantsGame */; };
 		A10000000000000000000003 /* MerchantsGame in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000004 /* MerchantsGame */; };
 /* End PBXBuildFile section */
@@ -44,6 +46,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4D46632D30C42E240095BE92 /* GameSettingsKit in Frameworks */,
+				4D46632A30C42E0F0095BE92 /* GameOnboardingKit in Frameworks */,
 				A10000000000000000000001 /* MerchantsGame in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -98,6 +102,8 @@
 			name = MerchantsProduct;
 			packageProductDependencies = (
 				A10000000000000000000002 /* MerchantsGame */,
+				4D46632930C42E0F0095BE92 /* GameOnboardingKit */,
+				4D46632C30C42E240095BE92 /* GameSettingsKit */,
 			);
 			productName = MerchantsProduct;
 			productReference = A10000000000000000000008 /* MerchantsProduct.app */;
@@ -157,6 +163,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				A10000000000000000000019 /* XCLocalSwiftPackageReference "../MerchantsGame" */,
+				4D46632830C42E0F0095BE92 /* XCLocalSwiftPackageReference "../../_Common/GameOnboardingKit" */,
+				4D46632B30C42E240095BE92 /* XCLocalSwiftPackageReference "../../_Common/GameSettingsKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A1000000000000000000000F /* Products */;
@@ -342,6 +350,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		4D46632830C42E0F0095BE92 /* XCLocalSwiftPackageReference "../../_Common/GameOnboardingKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../_Common/GameOnboardingKit;
+		};
+		4D46632B30C42E240095BE92 /* XCLocalSwiftPackageReference "../../_Common/GameSettingsKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../_Common/GameSettingsKit;
+		};
 		A10000000000000000000019 /* XCLocalSwiftPackageReference "../MerchantsGame" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../MerchantsGame;
@@ -349,6 +365,14 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		4D46632930C42E0F0095BE92 /* GameOnboardingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GameOnboardingKit;
+		};
+		4D46632C30C42E240095BE92 /* GameSettingsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GameSettingsKit;
+		};
 		A10000000000000000000002 /* MerchantsGame */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = A10000000000000000000019 /* XCLocalSwiftPackageReference "../MerchantsGame" */;
