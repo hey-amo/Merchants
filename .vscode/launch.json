@@ -10,7 +10,6 @@
             "name": "Attach to Swift Executable",
             "pid": "${command:pickProcess}"
         },
-        
         {
             "type": "swift",
             "request": "attach",
@@ -40,6 +39,26 @@
             "args": [],
             "env": [],
             "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Merchants}/MerchantsApp",
+            "name": "Debug MerchantsApp (MerchantsApp)",
+            "target": "MerchantsApp",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug MerchantsApp (MerchantsApp)"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Merchants}/MerchantsApp",
+            "name": "Release MerchantsApp (MerchantsApp)",
+            "target": "MerchantsApp",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release MerchantsApp (MerchantsApp)"
         }
     ]
 }
