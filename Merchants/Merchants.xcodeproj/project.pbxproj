@@ -7,8 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4D05EAD030A1CD0F00ECB5A2 /* MerchantsGame in Frameworks */ = {isa = PBXBuildFile; productRef = 4D05EACF30A1CD0F00ECB5A2 /* MerchantsGame */; };
 		4D2A433730B0930B009B24B5 /* GameOnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4D2A433630B0930B009B24B5 /* GameOnboardingKit */; };
+		4D5A3EC730C3CCFF00ABF0F8 /* GameSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4D1EED5D30ACBA0900A8BF66 /* GameSettingsKit */; };
+		4D5A3EC830C3CCFF00ABF0F8 /* GameMessagesKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4DAA7D7D30ACC1DE00DCB0C7 /* GameMessagesKit */; };
+		4D5A3F2E30C3CDC500ABF0F8 /* MerchantsGame in Frameworks */ = {isa = PBXBuildFile; productRef = 4D5A3F2D30C3CDC500ABF0F8 /* MerchantsGame */; };
 		4DC054B730B59BCD005BEB17 /* GameMessagesKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4DC054B630B59BCD005BEB17 /* GameMessagesKit */; };
 		4DC054BA30B59BE5005BEB17 /* GameSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4DC054B930B59BE5005BEB17 /* GameSettingsKit */; };
 /* End PBXBuildFile section */
@@ -46,10 +48,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4D5A3EC830C3CCFF00ABF0F8 /* GameMessagesKit in Frameworks */,
+				4D5A3EC730C3CCFF00ABF0F8 /* GameSettingsKit in Frameworks */,
+				4D5A3F2E30C3CDC500ABF0F8 /* MerchantsGame in Frameworks */,
 				4D2A433730B0930B009B24B5 /* GameOnboardingKit in Frameworks */,
 				4DC054B730B59BCD005BEB17 /* GameMessagesKit in Frameworks */,
 				4DC054BA30B59BE5005BEB17 /* GameSettingsKit in Frameworks */,
-				4D05EAD030A1CD0F00ECB5A2 /* MerchantsGame in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -101,12 +105,12 @@
 			);
 			name = Merchants;
 			packageProductDependencies = (
-				4D05EACF30A1CD0F00ECB5A2 /* MerchantsGame */,
 				4D1EED5D30ACBA0900A8BF66 /* GameSettingsKit */,
 				4DAA7D7D30ACC1DE00DCB0C7 /* GameMessagesKit */,
 				4D2A433630B0930B009B24B5 /* GameOnboardingKit */,
 				4DC054B630B59BCD005BEB17 /* GameMessagesKit */,
 				4DC054B930B59BE5005BEB17 /* GameSettingsKit */,
+				4D5A3F2D30C3CDC500ABF0F8 /* MerchantsGame */,
 			);
 			productName = Merchants;
 			productReference = 4D9CD9DB2FF296FC00B796FD /* Merchants.app */;
@@ -519,10 +523,6 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		4D05EACF30A1CD0F00ECB5A2 /* MerchantsGame */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = MerchantsGame;
-		};
 		4D1EED5D30ACBA0900A8BF66 /* GameSettingsKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GameSettingsKit;
@@ -530,6 +530,10 @@
 		4D2A433630B0930B009B24B5 /* GameOnboardingKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GameOnboardingKit;
+		};
+		4D5A3F2D30C3CDC500ABF0F8 /* MerchantsGame */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MerchantsGame;
 		};
 		4DAA7D7D30ACC1DE00DCB0C7 /* GameMessagesKit */ = {
 			isa = XCSwiftPackageProductDependency;
