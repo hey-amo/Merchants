@@ -1,6 +1,6 @@
 ---
 description: "Use when planning or changing Swift and SwiftUI architecture, navigation, screens, or views in this app."
-applyTo: "Merchants/Merchants/**/*.swift"
+applyTo: "Merchants-Product/MerchantsProduct/**/*.swift"
 ---
 
 # SwiftUI Architecture
