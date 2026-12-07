@@ -135,7 +135,13 @@ struct MainMenuView: View {
     private func destination(for route: MainMenuRoute) -> some View {
         switch route {
         case .newGame:
-            GameSetupView()
+            GameSetupView { configuration in
+                path.append(MainMenuRoute.game(configuration))
+            }
+        case .game(let configuration):
+            GameScreen(configuration: configuration) {
+                path = NavigationPath()
+            }
         case .continueGame:
             ContentUnavailableView(
                 "Ready to resume",
@@ -146,9 +152,9 @@ struct MainMenuView: View {
             .navigationBarTitleDisplayMode(.inline)
         case .leaderboard:
             ContentUnavailableView(
-                "No scores yet",
+                "Leaderboard coming soon",
                 systemImage: "trophy",
-                description: Text("Finish a game and the standings will show up here.")
+                description: Text("Saved scores are not available in this prototype.")
             )
             .navigationTitle("Leaderboard")
             .navigationBarTitleDisplayMode(.inline)
@@ -163,6 +169,8 @@ struct MainMenuView: View {
             isEnabled ? "Resume your last game" : "No saved game to resume"
         case .newGame:
             "Set up a new game"
+        case .game:
+            "Play the game"
         case .leaderboard:
             "See finished games"
         case .about:
@@ -178,6 +186,7 @@ struct MainMenuView: View {
 private enum MainMenuRoute: Hashable {
     case continueGame
     case newGame
+    case game(GameLaunchConfiguration)
     case leaderboard
     case about
 }

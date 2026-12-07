@@ -2,12 +2,15 @@
 
 ## Project structure
 
-- `Merchants-Product/Merchants-Product.xcodeproj`: the app project for iPhone,
-  iPad and Mac. The app currently shows a welcome screen; gameplay is not yet
-  connected. Open the project in Xcode and select the `MerchantsProduct` scheme.
+- `Merchants-Product/Merchants-Product.xcodeproj`: the app project for iPhone
+  and iPad. New game opens setup and starts the prototype draft with the
+  selected player count and human/bot seats. Captain artwork selected in setup
+  is not yet carried into the game. Open the project in Xcode and select the
+  `MerchantsProduct` scheme.
 - `Merchants-Product/MerchantsProduct/Assets.xcassets`: the app's artwork
-  catalogue. It starts empty; the stable snapshot's artwork has not been moved.
+  catalogue.
 - `MerchantsGame`: the active game-logic package and its tests.
+- `MerchantsGame-App`: the prototype UI package used for the draft and board.
 - `versions/stable-1.0`: the read-only historical app snapshot.
 
 The app's bundle identifier is a development placeholder and must be configured

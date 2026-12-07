@@ -55,6 +55,8 @@ struct GameSetupView: View {
     fileprivate static let avatarName = "captains"
     fileprivate static let avatarCount = 5
 
+    var onContinue: (GameLaunchConfiguration) -> Void
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var players = Self.openingPlayers
 
@@ -109,6 +111,10 @@ struct GameSetupView: View {
                 Spacer(minLength: 8)
             }
 
+            Text("Captain choices are for setup only and are not yet used in the game.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
             ForEach(Array(players.enumerated()), id: \.element.id) { index, player in
                 SetupPlayerRow(
                     name: "Player \(index + 1)",
@@ -139,7 +145,12 @@ struct GameSetupView: View {
         VStack(spacing: 0) {
             Divider()
             Button {
-                print("Game setup complete")
+                onContinue(GameLaunchConfiguration(
+                    playerCount: players.count,
+                    botSeats: Set(players.enumerated().compactMap { index, player in
+                        player.kind == .bot ? index : nil
+                    })
+                ))
             } label: {
                 HStack(spacing: 6) {
                     Text("Continue")
@@ -165,7 +176,7 @@ struct GameSetupView: View {
         } else if humanCount < 1 {
             "Add a human player to continue"
         } else {
-            "Confirms these players"
+            "Starts the cube draft with these players"
         }
     }
 
@@ -225,7 +236,7 @@ struct GameSetupView: View {
     private static var openingPlayers: [SetupPlayer] {
         (0..<PlayerCount.range.upperBound).map { index in
             SetupPlayer(
-                kind: index.isMultiple(of: 2) ? .human : .bot,
+                kind: index == 0 ? .human : .bot,
                 avatarIndex: index
             )
         }
@@ -272,6 +283,7 @@ private struct SetupPlayerRow: View {
             .buttonStyle(.plain)
             .disabled(!canToggle)
             .accessibilityLabel(kind.title)
+            .accessibilityIdentifier("setup.kind.\(name)")
             .accessibilityHint(canToggle ? "Switches between human and bot" : "At least one human is required")
 
             Spacer(minLength: 8)
@@ -312,6 +324,6 @@ private struct RoundIconButton: View {
 
 #Preview {
     NavigationStack {
-        GameSetupView()
+        GameSetupView { _ in }
     }
 }

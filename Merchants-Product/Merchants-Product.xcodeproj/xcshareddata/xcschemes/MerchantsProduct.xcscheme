@@ -8,12 +8,18 @@
       <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="NO">
         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A10000000000000000000013" BuildableName="MerchantsProductTests.xctest" BlueprintName="MerchantsProductTests" ReferencedContainer="container:Merchants-Product.xcodeproj"/>
       </BuildActionEntry>
+      <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="NO">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A10000000000000000000030" BuildableName="MerchantsProductUITests.xctest" BlueprintName="MerchantsProductUITests" ReferencedContainer="container:Merchants-Product.xcodeproj"/>
+      </BuildActionEntry>
     </BuildActionEntries>
   </BuildAction>
   <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
     <Testables>
       <TestableReference skipped="NO" parallelizable="NO">
         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A10000000000000000000013" BuildableName="MerchantsProductTests.xctest" BlueprintName="MerchantsProductTests" ReferencedContainer="container:Merchants-Product.xcodeproj"/>
+      </TestableReference>
+      <TestableReference skipped="NO" parallelizable="NO">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A10000000000000000000030" BuildableName="MerchantsProductUITests.xctest" BlueprintName="MerchantsProductUITests" ReferencedContainer="container:Merchants-Product.xcodeproj"/>
       </TestableReference>
     </Testables>
   </TestAction>
